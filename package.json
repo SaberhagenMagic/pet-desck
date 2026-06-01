@@ -28,7 +28,9 @@
       "!**/*.md"
     ],
     "win": {
-      "target": "nsis",
+      "target": [
+        "zip"
+      ],
       "icon": "src/assets/pet.png"
     },
     "nsis": {

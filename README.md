@@ -126,11 +126,34 @@ dedicado para la mascota con @BotFather** y pon su token en `.env`.
 
 > Seguridad: el token actual se compartió en un chat. Conviene regenerarlo con @BotFather.
 
-## Empaquetado (instalador Windows)
+## Descarga (versión lista para usar)
+
+En la sección **[Releases](https://github.com/Luizun777/pet-desck/releases)** está la versión
+portable de Windows: descarga `Memento-Pet-<versión>-win-x64.zip`, descomprímelo y ejecuta
+**`Memento Pet.exe`** (no necesita instalación). La mascota vive en la bandeja del sistema.
+
+Para activar las **notas por Telegram** en la versión instalada (el instalador no incluye ningún
+token): crea un bot con @BotFather y guarda su token en un archivo de texto llamado `token.txt`
+dentro de la carpeta de datos de la app:
+
+```
+%APPDATA%\desck-pet\token.txt
+```
+
+(una sola línea con el token). Reinicia la mascota y escribe `/start` a tu bot. En desarrollo se
+usa `.env` (`TELEGRAM_TOKEN=...`) en su lugar.
+
+## Empaquetado (construir el ejecutable)
 
 ```powershell
-npm run build   # genera un instalador NSIS en dist/
+npm install
+npm run prepare-sprite
+npm run build   # genera dist\Memento-Pet-<versión>-win-x64.zip (app portable)
 ```
+
+> Para un **instalador NSIS** en vez del zip, añade `"nsis"` al `build.win.target` en
+> `package.json`. En Windows requiere el **Modo de desarrollador** activado (electron-builder crea
+> enlaces simbólicos al preparar las herramientas de firma).
 
 ## Estructura
 

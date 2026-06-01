@@ -2,6 +2,7 @@
 // bandeja, IPC, almacen de notas y bot de Telegram.
 require('dotenv').config();
 const path = require('path');
+const fs = require('fs');
 const { app, BrowserWindow, ipcMain, screen } = require('electron');
 
 const { Store } = require('../notes/store');
@@ -226,6 +227,17 @@ function startEnvLoop() {
   }, 50);
 }
 
+// Token de Telegram: variable de entorno (.env en desarrollo), o un archivo
+// token.txt en la carpeta de datos de la app (para la version instalada).
+function resolveTelegramToken() {
+  if (process.env.TELEGRAM_TOKEN) return process.env.TELEGRAM_TOKEN.trim();
+  try {
+    const p = path.join(app.getPath('userData'), 'token.txt');
+    if (fs.existsSync(p)) return fs.readFileSync(p, 'utf8').trim();
+  } catch (_) {}
+  return null;
+}
+
 // ---------- Arranque ----------
 function init() {
   store = new Store(app.getPath('userData'));
@@ -243,7 +255,7 @@ function init() {
   petWin.webContents.on('console-message', (_e, level, message) => {
     if (level >= 2) console.error('[renderer]', message);
   });
-  bot = new NotesBot(process.env.TELEGRAM_TOKEN, store, onBotEvent);
+  bot = new NotesBot(resolveTelegramToken(), store, onBotEvent);
 
   trayCtl = createTray(store, {
     action: doAction,
