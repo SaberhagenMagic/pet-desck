@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline';" />
+  <title>Notas de Memento</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font: 14px/1.4 'Segoe UI', sans-serif;
+      background: #1c1822;
+      color: #eee;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+    header {
+      padding: 12px 14px;
+      background: #25202e;
+      border-bottom: 1px solid #3a3248;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    header h1 { font-size: 15px; margin: 0; flex: 1; }
+    #status { font-size: 11px; color: #b9a7d6; }
+    #status.linked { color: #7ddf8f; }
+    .compose { padding: 10px 12px; display: flex; gap: 8px; border-bottom: 1px solid #2e2838; }
+    textarea {
+      flex: 1; resize: none; height: 52px;
+      background: #2a2436; color: #eee;
+      border: 1px solid #4a3f60; border-radius: 8px; padding: 8px;
+      font: inherit;
+    }
+    button {
+      background: #6c5ce7; color: #fff; border: none; border-radius: 8px;
+      padding: 0 14px; cursor: pointer; font: inherit; font-weight: 600;
+    }
+    button:hover { background: #7d6ef0; }
+    button.del { background: transparent; color: #c98; padding: 4px 8px; font-size: 12px; }
+    button.del:hover { background: #3a2a2a; color: #f88; }
+    #list { flex: 1; overflow-y: auto; padding: 8px 12px; }
+    .note {
+      background: #262030; border: 1px solid #352d46; border-radius: 10px;
+      padding: 10px 12px; margin-bottom: 8px;
+    }
+    .note .meta { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .note .meta .id { color: #8b7caa; font-size: 11px; }
+    .note .meta .src { font-size: 10px; padding: 1px 6px; border-radius: 6px; background: #3a3248; color: #b9a7d6; }
+    .note .meta .src.telegram { background: #1e3a4a; color: #8fd4f0; }
+    .note .meta .when { font-size: 11px; color: #6e6385; margin-left: auto; }
+    .note .text { white-space: pre-wrap; word-break: break-word; }
+    .empty { text-align: center; color: #6e6385; margin-top: 40px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📝 Notas de Memento</h1>
+    <span id="status">conectando…</span>
+  </header>
+  <div class="compose">
+    <textarea id="input" placeholder="Escribe una nota… (Ctrl+Enter para guardar)"></textarea>
+    <button id="add">Guardar</button>
+  </div>
+  <div id="list"></div>
+
+  <script src="notes.js"></script>
+</body>
+</html>

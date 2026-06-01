@@ -1,0 +1,39 @@
+{
+  "name": "desck-pet",
+  "version": "1.0.0",
+  "description": "Mascota de escritorio Memento con notas sincronizadas via Telegram",
+  "main": "src/main/index.js",
+  "author": "luizu",
+  "license": "MIT",
+  "scripts": {
+    "start": "node scripts/start.js",
+    "start:raw": "electron .",
+    "prepare-sprite": "node scripts/prepare-sprite.js",
+    "build": "electron-builder --win"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "node-telegram-bot-api": "^0.66.0"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8",
+    "jimp": "^0.22.12"
+  },
+  "build": {
+    "appId": "com.luizu.desckpet",
+    "productName": "Memento Pet",
+    "files": [
+      "src/**/*",
+      "!**/*.md"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "src/assets/pet.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}

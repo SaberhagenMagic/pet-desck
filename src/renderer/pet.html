@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline';" />
+  <link rel="stylesheet" href="pet.css" />
+  <title>Memento</title>
+</head>
+<body>
+  <canvas id="stage"></canvas>
+
+  <div id="bubble"></div>
+
+  <div id="menu">
+    <div class="item" data-act="feed">🍖 Dar de comer</div>
+    <div class="item" data-act="play">🎾 Jugar</div>
+    <div class="item" data-act="sleep">😴 Dormir</div>
+    <div class="item" data-act="exercise">🏃 Ejercicio</div>
+    <div class="item" data-act="spin">🌀 Girar</div>
+    <div class="sep"></div>
+    <div class="item" data-act="bigger">➕ Más grande</div>
+    <div class="item" data-act="smaller">➖ Más pequeño</div>
+    <div class="item" data-act="notes">📝 Notas</div>
+    <div class="sep"></div>
+    <div class="item" data-act="quit">✖ Salir</div>
+  </div>
+
+  <script src="particles.js"></script>
+  <script src="pet.js"></script>
+</body>
+</html>
